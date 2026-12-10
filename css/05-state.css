@@ -1,0 +1,495 @@
+/*==================================================
+
+    A.R.C.S. Universal Edition
+    A.R.C.S. v3.3.4
+    Advanced Random Control System
+
+    05-state.css
+    State Styles
+
+==================================================*/
+
+
+/*==================================================
+    BUTTON STATES
+==================================================*/
+
+#startButton:disabled,
+#resetButton:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+}
+
+body:not([data-state="RESULT"]) #resetButton{
+    display:none;
+}
+
+body[data-state="RESULT"] #resetButton{
+    display:block;
+}
+
+body[data-state="RESULT"] #startButton{
+    display:none;
+}
+
+
+/*==================================================
+    AI RING STATES
+==================================================*/
+
+#ring.ring-idle::before{
+    animation:ringRotate 34s linear infinite;
+}
+
+#ring.ring-idle::after{
+    animation:ringReverse 22s linear infinite;
+}
+
+#ring.ring-boot{
+    filter:brightness(1.08);
+}
+
+#ring.ring-boot::before{
+    animation:ringRotate 18s linear infinite;
+
+    box-shadow:
+        0 0 22px rgba(var(--accent-rgb,123,232,255),.34),
+        inset 0 0 22px rgba(var(--accent-rgb,123,232,255),.08);
+}
+
+#ring.ring-boot::after{
+    animation:ringReverse 12s linear infinite;
+}
+
+#ring.ring-scan{
+    animation:scanFlash .82s ease-in-out infinite;
+}
+
+#ring.ring-scan::before{
+    animation:ringRotate 4s linear infinite;
+
+    border-color:rgba(255,255,255,.72);
+
+    box-shadow:
+        0 0 34px rgba(255,255,255,.26),
+        0 0 76px rgba(var(--accent-rgb,123,232,255),.30),
+        inset 0 0 26px rgba(var(--accent-rgb,123,232,255),.12);
+}
+
+#ring.ring-scan::after{
+    animation:ringReverse 2.5s linear infinite;
+
+    border-color:rgba(var(--accent-rgb,123,232,255),.72);
+
+    box-shadow:
+        0 0 22px rgba(var(--accent-rgb,123,232,255),.20);
+}
+
+#ring.ring-lock{
+    animation:
+        ringShock .42s ease-out 1,
+        lockPulse .52s ease-in-out infinite .42s;
+}
+
+#ring.ring-lock::before{
+    animation:ringRotate 1.1s linear infinite;
+
+    border-color:#FFFFFF;
+
+    box-shadow:
+        0 0 54px rgba(255,255,255,.72),
+        0 0 118px rgba(var(--accent-rgb,123,232,255),.62),
+        inset 0 0 40px rgba(255,255,255,.12);
+}
+
+#ring.ring-lock::after{
+    animation:ringReverse .9s linear infinite;
+
+    border-color:#FFFFFF;
+}
+
+
+/*==================================================
+    BODY STATE FLASH
+==================================================*/
+
+body[data-state="BOOT"] main,
+body[data-state="AUTH"] main,
+body[data-state="DATABASE"] main{
+    animation:stateFlash .24s ease;
+}
+
+body[data-state="SCAN"] main{
+    animation:stateFlash .18s ease;
+}
+
+body[data-state="LOCK"] main{
+    animation:lockFlash .42s ease-out;
+}
+
+body[data-state="RESULT"] main{
+    animation:stateFlash .20s ease;
+}
+
+
+/*==================================================
+    PANEL STATE EMPHASIS
+==================================================*/
+
+body[data-state="DATABASE"] #databasePanel{
+    box-shadow:
+        0 0 16px rgba(var(--accent-rgb,123,232,255),.20),
+        inset 0 0 18px rgba(var(--accent-rgb,123,232,255),.055);
+}
+
+body[data-state="SCAN"] #corePanel{
+    box-shadow:
+        0 0 26px rgba(var(--accent-rgb,123,232,255),.22),
+        0 0 70px rgba(var(--accent-rgb,123,232,255),.08),
+        inset 0 0 26px rgba(var(--accent-rgb,123,232,255),.08);
+}
+
+body[data-state="LOCK"] #corePanel{
+    box-shadow:
+        0 0 54px rgba(255,255,255,.34),
+        0 0 118px rgba(var(--accent-rgb,123,232,255),.26),
+        inset 0 0 40px rgba(255,255,255,.08);
+}
+
+
+/*==================================================
+    SYSTEM MESSAGE STATES
+==================================================*/
+
+body[data-state="READY"] #systemMessage span:first-child{
+
+    animation:
+        arcsBreath 4.8s ease-in-out infinite;
+
+    opacity:1;
+
+    filter:brightness(1);
+
+}
+
+body[data-state="BOOT"] #systemMessage span:first-child,
+body[data-state="AUTH"] #systemMessage span:first-child,
+body[data-state="DATABASE"] #systemMessage span:first-child,
+body[data-state="SCAN"] #systemMessage span:first-child{
+
+    opacity:.18;
+
+    filter:brightness(.9);
+
+}
+
+body[data-state="LOCK"] #systemMessage span:first-child{
+
+    opacity:.38;
+
+    filter:brightness(1.35);
+
+    text-shadow:
+        0 0 14px rgba(255,255,255,.7),
+        0 0 34px rgba(var(--accent-rgb,123,232,255),.55);
+
+}
+
+body[data-state="SCAN"] #systemMessage span:last-child{
+
+    animation:messageFlicker .48s infinite;
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,.50),
+        0 0 32px rgba(var(--accent-rgb,123,232,255),.46);
+
+}
+
+body[data-state="LOCK"] #systemMessage span:last-child{
+
+    color:#FFFFFF;
+
+    text-shadow:
+        0 0 18px #FFFFFF,
+        0 0 46px var(--primary),
+        0 0 86px rgba(var(--accent-rgb,123,232,255),.72);
+
+    animation:lockTextPulse .34s infinite;
+
+}
+
+body[data-state="RESULT"] #systemMessage{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+/*==================================================
+    RESULT PANEL STATE
+==================================================*/
+
+body[data-state="RESULT"] .result-panel{
+    opacity:1;
+
+    pointer-events:auto;
+
+    animation:none;
+}
+
+body[data-state="RESULT"] .result-actions,
+body[data-state="RESULT"] #openCreatorButton{
+    pointer-events:auto;
+
+    position:relative;
+
+    z-index:300;
+}
+
+body[data-state="RESULT"] .result-panel::before,
+body[data-state="RESULT"] .result-panel::after{
+    animation:resultFramePulse 1.15s ease-in-out infinite;
+}
+
+body[data-state="RESULT"] .result-title{
+    animation:
+        resultNoise .18s ease,
+        resultTitleGlow 1.05s ease-in-out infinite;
+}
+
+body[data-state="RESULT"] #ring{
+    opacity:.9;
+
+    filter:brightness(1.2);
+}
+
+
+/*==================================================
+    ENTRY CARD STATES
+==================================================*/
+
+.movieCard.is-checking{
+    border-left-color:var(--warning);
+
+    box-shadow:
+        0 0 11px rgba(255,214,92,.24),
+        inset 0 0 10px rgba(255,214,92,.045);
+}
+
+.movieCard.is-checking .movieStatus{
+    color:var(--warning);
+}
+
+.movieCard.is-checking .movieBar{
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--warning),
+            transparent
+        );
+
+    background-size:120px 100%;
+
+    animation:barScan .75s linear infinite;
+
+    box-shadow:
+        0 0 8px rgba(255,214,92,.32);
+}
+
+
+.movieCard.is-scanning{
+    border-left-color:var(--secondary);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accent-rgb,123,232,255),.075),
+            rgba(0,22,38,.24)
+        );
+
+    box-shadow:
+        0 0 14px rgba(var(--accent-rgb,123,232,255),.22),
+        inset 0 0 14px rgba(var(--accent-rgb,123,232,255),.055);
+}
+
+.movieCard.is-scanning .movieStatus{
+    color:var(--primary);
+}
+
+.movieCard.is-scanning .movieBar{
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--primary),
+            transparent
+        );
+
+    background-size:120px 100%;
+
+    animation:barScan .46s linear infinite;
+
+    box-shadow:
+        0 0 9px rgba(var(--accent-rgb,123,232,255),.40);
+}
+
+
+.movieCard.is-locked{
+    border-color:#FFFFFF;
+    border-left-color:#FFFFFF;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.15),
+            rgba(var(--accent-rgb,123,232,255),.10)
+        );
+
+    box-shadow:
+        0 0 24px rgba(255,255,255,.50),
+        0 0 56px rgba(var(--accent-rgb,123,232,255),.38),
+        inset 0 0 20px rgba(255,255,255,.08);
+
+    animation:lockedCardPulse .42s infinite;
+}
+
+.movieCard.is-locked .movieTitle{
+    color:#FFFFFF;
+
+    text-shadow:
+        0 0 12px #FFFFFF,
+        0 0 32px rgba(var(--accent-rgb,123,232,255),.76);
+}
+
+.movieCard.is-locked .movieStatus{
+    color:#FFFFFF;
+}
+
+.movieCard.is-locked .movieBar{
+    background:
+        linear-gradient(
+            90deg,
+            #FFFFFF,
+            var(--primary),
+            #FFFFFF
+        );
+
+    box-shadow:
+        0 0 12px var(--primary),
+        0 0 22px rgba(255,255,255,.24);
+}
+
+
+/*==================================================
+    TERMINAL
+==================================================*/
+
+#terminal div{
+    animation:terminalLine .16s ease;
+}
+
+body[data-state="SCAN"] #ring .scan-line{
+
+    opacity:.95;
+
+    animation:
+        scanLine 1.15s linear infinite;
+
+}
+/*==================================================
+
+    DATABASE INGEST STATE
+
+==================================================*/
+
+body[data-state="INGEST"] #corePanel{
+
+    box-shadow:
+        0 0 34px rgba(var(--accent-rgb,123,232,255),.32),
+        0 0 90px rgba(var(--accent-rgb,123,232,255),.14),
+        inset 0 0 34px rgba(var(--accent-rgb,123,232,255),.10);
+
+}
+
+body[data-state="INGEST"] #ring{
+
+    animation:
+        scanFlash .58s ease-in-out infinite;
+
+    filter:
+        brightness(1.25);
+
+}
+
+body[data-state="INGEST"] #ring .scan-line{
+
+    opacity:.95;
+
+    animation:
+        scanLine .72s linear infinite;
+
+}
+
+body[data-state="INGEST"] #systemMessage span:first-child{
+
+    opacity:.32;
+
+    filter:brightness(1.2);
+
+}
+
+body[data-state="INGEST"] #systemMessage span:last-child{
+
+    color:#FFFFFF;
+
+    text-shadow:
+        0 0 16px rgba(255,255,255,.80),
+        0 0 42px rgba(var(--accent-rgb,123,232,255),.78);
+
+}
+/*==================================================
+
+    DATABASE INGEST COMPLETE FLASH
+
+==================================================*/
+
+body.ingest-complete-flash #ring{
+
+    animation:
+        ringShock .42s ease-out 1;
+
+    filter:
+        brightness(2.2);
+
+    box-shadow:
+        0 0 58px rgba(255,255,255,.55),
+        0 0 130px rgba(var(--accent-rgb,123,232,255),.48),
+        inset 0 0 46px rgba(255,255,255,.16);
+
+}
+
+body.ingest-complete-flash #ring::before,
+body.ingest-complete-flash #ring::after{
+
+    border-color:#FFFFFF;
+
+    box-shadow:
+        0 0 32px rgba(255,255,255,.70),
+        0 0 72px rgba(var(--accent-rgb,123,232,255),.52);
+
+}
+
+body.ingest-complete-flash #systemMessage span:last-child{
+
+    color:#FFFFFF;
+
+    text-shadow:
+        0 0 18px #FFFFFF,
+        0 0 48px var(--primary),
+        0 0 90px rgba(var(--accent-rgb,123,232,255),.72);
+
+}

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>A.R.C.S. — UNIVERSAL EDITION</title>
+
+    <link rel="stylesheet" href="css/01-theme.css">
+    <link rel="stylesheet" href="css/02-layout.css">
+    <link rel="stylesheet" href="css/03-components.css">
+    <link rel="stylesheet" href="css/04-animation.css">
+    <link rel="stylesheet" href="css/05-state.css">
+
+<link rel="stylesheet" href="css/06-queen.css">
+<link rel="stylesheet" href="css/07-dominion.css">
+<link rel="stylesheet" href="css/08-emblems.css">
+<link rel="stylesheet" href="css/09-operator.css">
+</head>
+
+<body>
+
+<dialog id="operatorGate" aria-labelledby="operatorGateTitle" open>
+  <form id="operatorGateForm" class="operator-gate-frame">
+    <div class="gate-meta">SYSTEM IDENTIFICATION <span>v1.0.1</span></div>
+    <div class="gate-ring" aria-hidden="true"><strong>A.R.C.S.</strong></div>
+    <div class="gate-fullname">ADVANCED RANDOM CONTROL SYSTEM</div>
+    <div class="gate-edition">UNIVERSAL EDITION</div>
+    <h1 id="operatorGateTitle">OPERATOR IDENTIFICATION</h1>
+    <label for="startupOperator">オペレーター名を入力してください。</label>
+    <input id="startupOperator" type="text" required maxlength="80" autocomplete="off" placeholder="YOUR NAME" autofocus>
+    <button id="initializeSystem" type="submit" disabled>INITIALIZE SYSTEM ›</button>
+    <p id="operatorGateStatus" role="status">AWAITING OPERATOR IDENTIFICATION...</p>
+    <div class="gate-credit">DEVELOPED BY NodeTWC</div>
+  </form>
+</dialog>
+<div id="bootScreen" class="boot-screen is-hidden">
+
+    <div class="boot-frame">
+
+        <div class="boot-title">
+            UNIVERSAL EDITION
+        </div>
+
+        <div class="boot-divider"></div>
+
+        <div class="boot-subtitle">
+            A.R.C.S.
+        </div>
+
+        <div class="boot-system-name">
+            Advanced Random<br>
+            Control System
+        </div>
+
+        <div class="boot-divider"></div>
+
+        <div class="boot-message">
+            INITIALIZING...
+        </div>
+
+        <div class="boot-bar">
+            <span></span>
+        </div>
+
+        <div class="boot-status">
+            SYSTEM STARTUP SEQUENCE
+        </div>
+
+    </div>
+
+</div>
+
+
+<dialog id="modeSelect" aria-labelledby="modeSelectTitle">
+<div class="mode-select-inner"><div class="mode-project">UNIVERSAL EDITION</div><div class="mode-brand">A.R.C.S.</div><div class="mode-project">ADVANCED RANDOM CONTROL SYSTEM</div>
+<h1 id="modeSelectTitle" tabindex="-1" autofocus>SELECT OPERATION MODE</h1><p>オペレーションモードを選択してください</p>
+<div id="modeSelectCards"></div><footer>● SYSTEM READY <span>AWAITING OPERATOR</span></footer></div>
+</dialog>
+<div class="hud"></div>
+<div id="modeAnnouncement" role="status"></div>
+
+
+<header>
+
+    <div class="logo">
+        A.R.C.S.
+    </div>
+
+    <div class="operator-panel">
+
+        <div class="operator-label">
+            OPERATOR
+        </div>
+
+        <div id="operatorName" class="operator-name">
+            
+        </div>
+
+    </div>
+
+    <div class="system-controls">
+        
+
+        <button id="settingsButton" class="settings-button">
+            ⚙
+        </button>
+
+        <div class="status">
+
+            <span class="online"></span>
+
+            <span>ONLINE</span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <section id="databasePanel">
+
+        <h2>DATABASE</h2>
+        <button id="candidateListOpen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4 M11 6h10 M3 13l2 2 4-4 M11 13h10 M3 20l2 2 4-4 M11 20h10"/></svg><span>ENTRY CONTROL</span></button>
+
+        <div class="counter single-counter">
+
+            <div>
+                Registered Entries
+                <strong id="movieCount">0</strong>
+            </div>
+
+        </div>
+
+        <div id="modeControls" class="mode-controls" hidden>
+            <div class="mode-buttons"><button id="justiceToggle" type="button">JUSTICE MODE</button><button id="queenToggle" type="button">QUEEN MODE</button><button id="dominionToggle" type="button">DOMINION MODE</button></div>
+            <div id="modeCaption"></div>
+            <div id="domProgressLabel" hidden><span>PROGRESSION</span><div id="domProgress" class="dom-progress-switch" role="group" aria-label="Progression mode" data-value="manual"><button type="button" data-mode="manual" aria-pressed="true">MANUAL</button><button type="button" data-mode="auto" aria-pressed="false">AUTO</button><button type="button" data-mode="fast" aria-pressed="false">FAST FORWARD</button></div></div>
+            <button id="resetWeights" type="button" hidden>RESET WEIGHTS</button>
+        </div>
+        <div class="register">
+
+            <input
+                id="movieInput"
+                type="text"
+                placeholder="Entry Name">
+
+            <button id="addMovie">
+                ADD
+            </button>
+
+        </div>
+
+        <div id="movieCards"></div>
+
+        <div class="panel-actions database-actions">
+
+            <button id="clearAllButton">
+                CLEAR ALL
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section id="corePanel">
+
+        <button id="domAbort" class="dom-abort" type="button" hidden><span aria-hidden="true">Ⅱ</span> PAUSE</button>
+
+       <div id="ring">
+
+    　　　　<div class="ring2"></div>
+    　　　　<div class="ring3"></div>
+    　　　　<div class="scan-line"></div>
+
+　　　　</div>
+
+        <div id="systemMessage">
+            <span>A.R.C.S.</span>
+            <span>SYSTEM READY</span>
+        </div>
+
+        <div id="domMatchDisplay" hidden aria-live="polite"></div>
+        <button id="bracketToggle" class="dom-hud-button" type="button" hidden>TOURNAMENT CHART</button>
+        <section id="dominionPanel" hidden aria-label="Tournament"><div id="dominionStatus" aria-live="polite"></div><div id="dominionChoice" hidden></div></section>
+        <div id="resultPanel" class="result-panel">
+
+            <div class="result-label">
+                TARGET LOCK
+            </div>
+
+            <div id="resultTitle" class="result-title">
+                ---
+            </div>
+
+            <div class="result-meta">
+
+                <div>
+                    <span>DATABASE ID</span>
+                    <strong id="resultId">----</strong>
+                </div>
+
+                <div>
+                    <span>AI CONFIDENCE</span>
+                    <strong id="resultConfidence">--.--%</strong>
+                </div>
+
+                <div>
+                    <span>STATUS</span>
+                    <strong id="resultStatus">LOCKED</strong>
+                </div>
+
+            </div>
+
+            <div class="result-actions">
+
+                <button id="openCreatorButton" type="button">
+                    RESULT CARD
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="control-row">
+
+            <button id="domAutoToggle" class="dom-auto-toggle" type="button" hidden>STOP</button>
+            <button id="domExecute" type="button" hidden>EXECUTE MATCH</button>
+            <button id="startButton">
+                START
+            </button>
+
+            <button id="resetButton">
+                RESET
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section id="systemPanel">
+
+        <h2>SYSTEM</h2>
+
+        <div id="terminal"></div>
+
+        <div class="panel-actions system-actions">
+
+            <button id="clearLogButton">
+                CLEAR LOG
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<div id="creatorPanel" class="creator-panel">
+
+    <div id="creatorCard" class="creator-card">
+
+        <div class="creator-card-header">
+            <span>UNIVERSAL EDITION</span>
+            <strong>A.R.C.S. RESULT</strong>
+        </div>
+
+        <div class="creator-card-body">
+
+            <div id="creatorMode" class="creator-mode">JUSTICE MODE</div>
+            <div class="creator-card-label">
+                TARGET LOCK
+            </div>
+
+            <div id="creatorResultTitle" class="creator-result-title">
+                ---
+            </div>
+
+            <div class="creator-result-grid">
+
+                <div>
+                    <span>OPERATOR</span>
+                    <strong id="creatorOperator">---</strong>
+                </div>
+
+                <div>
+                    <span>DATABASE ID</span>
+                    <strong id="creatorResultId">----</strong>
+                </div>
+
+                <div>
+                    <span>AI CONFIDENCE</span>
+                    <strong id="creatorConfidence">--.--%</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="creator-card-footer">
+            <span>#ARCSUniversal</span>
+            <span>#ARCS</span>
+            <span>#UniversalEdition</span>
+        </div>
+
+    </div>
+
+    <div class="creator-actions">
+
+        <button id="saveResultButton" type="button">
+            SAVE PNG
+        </button>
+
+        <button id="shareXButton" type="button">
+            SHARE X
+        </button>
+
+        <button id="closeCreatorButton" type="button">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+
+<div id="settingsPanel" class="settings-panel">
+
+    <div class="settings-box">
+
+        <div class="settings-header">
+            SYSTEM SETTINGS
+        </div>
+
+        <label for="operatorInput">
+            OPERATOR NAME
+        </label>
+
+        <input
+            id="operatorInput"
+            type="text"
+            placeholder="Operator Name" maxlength="80">
+
+        <div class="settings-actions">
+
+            <button id="saveOperatorButton">
+                SAVE
+            </button>
+
+            <button id="closeSettingsButton">
+                CLOSE
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    A.R.C.S. UNIVERSAL EDITION | Developed by NodeTWC
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    
+<!-- JS : Core -->
+<dialog id="candidateListDialog" aria-labelledby="candidateListTitle">
+  <div class="candidate-head"><h2 id="candidateListTitle" tabindex="-1">ENTRY CONTROL</h2><button id="candidateListClose" type="button">CLOSE</button></div>
+  <p>登録候補の確認・管理画面です。チェックは抽選対象や確率に影響しません。</p>
+  <div class="candidate-tools"><strong id="candidateListCount" aria-live="polite"></strong><button id="candidateListReset" type="button">CLEAR CHECKS</button></div>
+  <div class="candidate-tools"><button id="candidateEdit" type="button" aria-pressed="false">EDIT : OFF</button><strong id="candidateProtection">VIEW MODE — PROTECTED</strong><input id="candidateSearch" type="search" placeholder="候補名で検索" aria-label="候補名で検索"></div>
+  <div id="candidateAddTools" class="candidate-tools" hidden><input id="candidateAddInput" placeholder="新しい候補" aria-label="新しい候補"><button id="candidateAdd" type="button">ADD ENTRY</button><button id="candidateWeightsReset" type="button" hidden>RESET WEIGHTS</button></div>
+  <div id="candidateListItems"></div>
+</dialog>
+<dialog id="domAbortDialog" aria-labelledby="domAbortTitle">
+<h2 id="domAbortTitle">PAUSE PROTOCOL</h2><h3>この勝負、預かりますか？</h3><p>トーナメントの進行状況は破棄されます。登録作品は保持されます。</p><div class="dom-abort-actions"><button id="domAbortYes" type="button">YES — 勝負を預ける</button><button id="domAbortNo" type="button">NO — 勝負を続ける</button></div></dialog>
+<dialog id="domBracket" aria-labelledby="domBracketTitle">
+<div class="dom-bracket-head"><h2 id="domBracketTitle">TOURNAMENT CHART</h2><div class="dom-chart-progress"><span>PROGRESSION</span><div id="domChartProgress" class="dom-progress-switch" role="group" aria-label="Progression mode" data-value="manual"><button type="button" data-mode="manual" aria-pressed="true">MANUAL</button><button type="button" data-mode="auto" aria-pressed="false">AUTO</button><button type="button" data-mode="fast" aria-pressed="false">FAST FORWARD</button></div></div><button id="domChartAutoToggle" class="dom-auto-toggle" type="button" hidden>STOP</button><button id="domChartAbort" class="dom-abort" type="button" hidden>PAUSE</button><button id="domSaveChart" type="button">SAVE PNG</button><button id="domClose" type="button">CLOSE</button></div>
+<div id="domBracketStatus" aria-live="polite"></div>
+<div id="domBracketScroll"><div id="dominionRounds"><svg id="domLinks" aria-hidden="true"></svg></div></div>
+<button id="domNext" type="button" hidden>NEXT MATCH</button>
+</dialog>
+<script src="js/core/constants.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/dom.js"></script>
+
+<!-- JS : Utils -->
+<script src="js/utils/helpers.js"></script>
+
+<!-- JS : Modules -->
+<script src="js/modules/terminal.js"></script>
+<script src="js/modules/audio.js"></script>
+<script src="js/modules/storage.js"></script>
+<script src="js/modules/ui.js"></script>
+<script src="js/modules/settings.js"></script>
+<script src="js/modules/probability.js"></script>
+<script src="js/modules/emblems.js"></script>
+<script src="js/modules/queen.js"></script>
+<script src="js/modules/dominion.js"></script>
+<script src="js/modules/renderer.js"></script>
+<script src="js/modules/entries.js"></script>
+<script src="js/modules/ingest.js"></script>
+<script src="js/modules/creator.js"></script>
+<script src="js/modules/scenes.js"></script>
+<script src="js/modules/idle.js"></script>
+<script src="js/modules/engine.js"></script>
+<script src="js/modules/events.js"></script>
+
+<!-- JS : App Entry -->
+<script src="js/modules/operator.js"></script>
+<script src="js/main.js"></script>
+
+
+</body>
+
+</html>
