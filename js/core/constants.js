@@ -5,7 +5,7 @@
     UNIVERSAL EDITION
     A.R.C.S.
 
-    Version 2.0.0
+    Version 2.0.1
 
     constants.js
 
@@ -20,7 +20,7 @@ const SYSTEM = {
     project: "UNIVERSAL EDITION",
     name: "A.R.C.S.",
     fullName: "Advanced Random Control System",
-    version: "2.0.0"
+    version: "2.0.1"
 };
 
 

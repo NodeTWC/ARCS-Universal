@@ -1,8 +1,15 @@
-# A.R.C.S. UNIVERSAL EDITION v2.0.0
+# A.R.C.S. UNIVERSAL EDITION v2.0.1
 
 **Advanced Random Control System**
 
 任意の候補から、日常の選択、イベント、配信などで楽しみながら選定する汎用ブラウザ用抽選システム。
+
+## v2.0.1 — OPERATOR HUD
+
+- SYSTEM欄の上部にオペレーター画像、名前を表示。残りのスペースはスクロール可能なログです。
+- SETTINGS → OPERATOR IMAGE → SELECT IMAGE でJPG・PNG（20MB以下）を選び、SAVEで設定を確定します。画像は長辺512ピクセル以下に縮小して保存されます（PNGの透過は維持）。
+- REMOVE IMAGE → SAVEで画像を削除。CLOSEで未保存の変更をキャンセルできます。
+- 画像はブラウザのローカルストレージのみに保存され、外部へアップロードされません。登録画像はリロード時にも保持されます。
 
 ## v2.0.0 — メジャーアップデート
 
@@ -62,3 +69,4 @@ Developed by NodeTWC
 - v1.0.0：UNIVERSAL EDITION公開。
 - v1.0.1：オペレーター登録後のモードエンブレム初期化・起動フローを修正。
 - v2.0.0：RESERVE CHALLENGE／RECHALLENGE、WILD CARD TRANSFER、TOURNAMENT ARCHIVEを追加。
+- v2.0.1：OPERATOR HUDとローカル画像登録機能を追加。

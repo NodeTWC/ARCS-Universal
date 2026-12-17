@@ -5,7 +5,7 @@
     UNIVERSAL EDITION
     A.R.C.S.
 
-    Version 2.0.0
+    Version 2.0.1
 
     main.js
 
@@ -25,6 +25,7 @@ function init() {
         resetResultPanel();
         resetCreatorCard();
 
+        OperatorPortrait.bind();
         bindEvents();
         Queen.bind();
         Emblems.init();

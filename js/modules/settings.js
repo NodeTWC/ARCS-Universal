@@ -15,14 +15,17 @@
 function renderSettings() {
     DOM.operatorName.textContent = App.settings.operatorName;
     DOM.operatorInput.value = App.settings.operatorName;
+    OperatorPortrait.render();
 }
 
 function openSettings() {
     renderSettings();
+    OperatorPortrait.beginEdit();
     DOM.settingsPanel.classList.add("open");
 }
 
 function closeSettings() {
+    OperatorPortrait.cancelEdit();
     DOM.settingsPanel.classList.remove("open");
 }
 
@@ -30,9 +33,20 @@ function saveOperatorName() {
     const name = DOM.operatorInput.value.trim();
 
     if (!name) { DOM.operatorInput.focus(); return; }
-    App.settings.operatorName = name.slice(0, 80);
-
-    saveSettings();
+    if (OperatorPortrait.loading) return;
+    const previous = App.settings;
+    App.settings = {
+        ...previous,
+        operatorName: name.slice(0, 80),
+        operatorImage: OperatorPortrait.draft
+    };
+    try {
+        saveSettings();
+    } catch (error) {
+        App.settings = previous;
+        OperatorPortrait.report("保存できませんでした。ブラウザの空き容量をご確認ください。", true);
+        return;
+    }
     renderSettings();
     closeSettings();
 

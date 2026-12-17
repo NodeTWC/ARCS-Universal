@@ -22,7 +22,8 @@ const App = {
     isRunning: false,
 
     settings: {
-        operatorName: ""
+        operatorName: "",
+        operatorImage: null
     },
 
     config: {
