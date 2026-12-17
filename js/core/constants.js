@@ -5,7 +5,7 @@
     UNIVERSAL EDITION
     A.R.C.S.
 
-    Version 1.0.1
+    Version 2.0.0
 
     constants.js
 
@@ -20,7 +20,7 @@ const SYSTEM = {
     project: "UNIVERSAL EDITION",
     name: "A.R.C.S.",
     fullName: "Advanced Random Control System",
-    version: "1.0.1"
+    version: "2.0.0"
 };
 
 
@@ -30,6 +30,8 @@ const SYSTEM = {
 
 const WILD_CARD_MAX_STACK = 3;
 const WILD_CARD_MAX_SELECTION = 2;
+const RESERVE_STACK_MAX = 3;
+const RESERVE_CHALLENGE_MAX = 2;
 
 const STORAGE_KEY = "arcs_ue_entries_v1";
 const SETTINGS_KEY = "arcs_ue_settings_v1";
